@@ -1,111 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
-  --color-primrose: #F297A0;
-  --color-pinktone: #F9D0CE;
-  --color-lime: #B6BB79;
-  --color-yucca: #F3EBD8;
-  
-  /* Derived colors for UI flat theme */
-  --color-text: #666; /* Softer text color */
-  --color-text-light: #999;
-  --color-bg-light: #F3EBD8; /* Changed to yucca for base */
-  --color-primary: #F297A0; /* Make primary the primrose pink */
-  --color-primary-hover: #E8838D;
-  --color-brown: #B6BB79; /* use green as the contrast tone */
-
-  --font-sans: 'Outfit', sans-serif;
-  --font-serif: 'Playfair Display', serif;
-  --font-heading: 'Cormorant Garamond', serif;
+  --c-brand: 224 168 126; /* Tan/Leather color adapted for cakes */
+  --c-bg: 24 24 27;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer base {
+  body {
+    @apply font-sans bg-[#121212] text-[#f5f5f5] overflow-x-hidden;
+  }
 }
 
-body {
-  font-family: var(--font-sans);
-  background-color: var(--color-yucca);
-  color: var(--color-text);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e0a87e;
 }
 
-/* Use elegant serif font for all major titles */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  color: var(--color-lime); /* Default heading color */
-  letter-spacing: 0.5px;
+/* Glassmorphism Navigation */
+.glass-nav {
+  background: rgba(18, 18, 18, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+/* Smooth Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-button {
-  font-family: var(--font-sans);
-  cursor: pointer;
-  border: none;
-  outline: none;
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* Flat Utilities */
-.btn-primary {
-  background-color: var(--color-lime);
-  color: white;
-  padding: 12px 28px;
-  border-radius: 8px; /* Flat rounded, not pill */
-  font-family: var(--font-heading);
-  font-size: 16px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: transform 0.2s ease, filter 0.2s;
-  box-shadow: none; /* No shadow */
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  filter: brightness(0.9);
-}
-
-.text-center {
-  text-align: center;
-}
-
-/* Global Logo Classes */
-.site-logo {
-  height: 120px;
-  width: auto;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  transition: transform 0.3s ease;
-}
-
-.site-logo:hover {
-  transform: scale(1.05);
-}
-
-.site-logo-footer {
-  height: 90px;
-  width: auto;
-  object-fit: contain;
-  margin-bottom: 15px;
-  mix-blend-mode: multiply;
-}
-
-.middle-primary-logo {
-  max-width: 100%;
-  height: auto;
-  max-height: 200px;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
